@@ -1,0 +1,23 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ title }} | Admin{% endblock %}
+
+{% block content %}
+<section>
+    <h2>{{ title }}</h2>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        {% for field in form if field.widget.input_type != 'hidden' %}
+        <p>
+            {{ field.label }}<br>
+            {{ field() }}
+            {% for error in field.errors %}
+            <small>{{ error }}</small>
+            {% endfor %}
+        </p>
+        {% endfor %}
+        <button type="submit">Guardar</button>
+        <a href="{{ url_for('admin.institutions_list') }}">Cancelar</a>
+    </form>
+</section>
+{% endblock %}

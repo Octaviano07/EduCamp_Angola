@@ -1,0 +1,68 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Resultados | EduCamp Angola{% endblock %}
+
+{% block content %}
+<section>
+    <form action="{{ url_for('public.search') }}" method="get" class="search-box">
+        <input type="search" name="q" value="{{ q }}"
+               placeholder="Ex: Bioquímica, Direito, Enfermagem">
+
+        <select name="level">
+            <option value="">Todos os níveis</option>
+            <option value="medio" {% if level == 'medio' %}selected{% endif %}>Ensino médio</option>
+            <option value="superior" {% if level == 'superior' %}selected{% endif %}>Ensino superior</option>
+            <option value="profissional" {% if level == 'profissional' %}selected{% endif %}>Formação profissional</option>
+        </select>
+
+        <select name="province">
+            <option value="">Todas as províncias</option>
+            {% for p in provinces %}
+            <option value="{{ p.id }}" {% if p.id == province_id %}selected{% endif %}>
+                {{ p.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Pesquisar</button>
+    </form>
+</section>
+
+<section>
+    <p>{{ offerings|length }} resultado(s)</p>
+
+    {% for o in offerings %}
+    {% set campus = o.campus %}
+    {% set inst = campus.institution %}
+    <article class="card">
+        <h3>{{ o.course.name }}</h3>
+        <p>
+           <strong>
+              <a href="{{ url_for('institutions.detail', institution_id=inst.id) }}">{{ inst.name }}</a>
+           </strong> — {{ campus.name }}
+        </p>
+        <p>
+            {{ campus.province.name }}{% if campus.municipality %}, {{ campus.municipality }}{% endif %}
+        </p>
+
+        {% if o.duration_months %}
+        <p>Duração:
+            {% if o.duration_months % 12 == 0 %}
+                {{ o.duration_months // 12 }} ano(s)
+            {% else %}
+                {{ o.duration_months }} meses
+            {% endif %}
+        </p>
+        {% endif %}
+
+        {% if inst.website %}
+        <a href="{{ inst.website }}" target="_blank" rel="noopener">Visitar site</a>
+        {% else %}
+        <span>Site indisponível</span>
+        {% endif %}
+    </article>
+    {% else %}
+    <p>Nenhum curso encontrado. Tenta outro termo ou retira os filtros.</p>
+    {% endfor %}
+</section>
+{% endblock %}

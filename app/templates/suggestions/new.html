@@ -1,0 +1,21 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Sugerir instituição | EduCamp Angola{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Sugerir uma instituição</h2>
+    <p>Conhece uma instituição que ainda não está aqui? Diga-nos. Analisamos antes de publicar.</p>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        {% for field in form if field.widget.input_type != 'hidden' %}
+        <p>
+            {{ field.label }}<br>
+            {{ field() }}
+            {% for error in field.errors %}<small>{{ error }}</small>{% endfor %}
+        </p>
+        {% endfor %}
+        <button type="submit">Enviar sugestão</button>
+    </form>
+</section>
+{% endblock %}

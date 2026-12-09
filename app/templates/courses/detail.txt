@@ -1,0 +1,24 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ course.name }} | EduCamp Angola{% endblock %}
+
+{% block content %}
+<section>
+    <h2>{{ course.name }}</h2>
+    <p>{{ course.level }}{% if course.area %} · {{ course.area }}{% endif %}</p>
+
+    <h3>Onde estudar</h3>
+    {% for o in course.offerings %}
+    <article class="card">
+        <h4>
+            <a href="{{ url_for('institutions.detail', institution_id=o.campus.institution.id) }}">
+                {{ o.campus.institution.name }}
+            </a>
+        </h4>
+        <p>{{ o.campus.name }} · {{ o.campus.province.name }}</p>
+    </article>
+    {% else %}
+    <p>Nenhuma instituição regista este curso.</p>
+    {% endfor %}
+</section>
+{% endblock %}

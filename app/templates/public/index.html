@@ -1,0 +1,14 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Início | EduCamp Angola{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Descubra onde estudar o que deseja</h2>
+
+    <form action="{{ url_for('public.search') }}" method="get" class="search-box">
+        <input type="search" name="q" placeholder="Ex: Bioquímica, Direito, Enfermagem">
+        <button type="submit">Pesquisar</button>
+    </form>
+</section>
+{% endblock %}

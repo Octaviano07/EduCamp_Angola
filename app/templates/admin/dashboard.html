@@ -1,0 +1,18 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Painel | EduCamp{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Painel</h2>
+    <p>{{ institutions_count }} instituição(ões) cadastrada(s)</p>
+    <p>{{ pending_count }} sugestão(ões) por analisar</p>
+    <p><a href="{{ url_for('admin.logout') }}">Sair</a></p>
+    <p><a href="{{ url_for('admin.institutions_list') }}">Gerir instituições</a></p>
+    <p><a href="{{ url_for('admin.institutions_list') }}">Instituições</a></p>
+<p><a href="{{ url_for('admin.campus_list') }}">Campus</a></p>
+<p><a href="{{ url_for('admin.course_list') }}">Cursos</a></p>
+<p><a href="{{ url_for('admin.offering_list') }}">Ofertas</a></p>
+<p><a href="{{ url_for('admin.suggestions_list') }}">Sugestões</a></p>
+</section>
+{% endblock %}

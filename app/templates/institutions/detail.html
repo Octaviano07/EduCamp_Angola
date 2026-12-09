@@ -1,0 +1,51 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ institution.name }} | EduCamp Angola{% endblock %}
+
+{% block content %}
+<section>
+    <h2>{{ institution.name }}</h2>
+    <p>{{ 'Pública' if institution.is_public else 'Privada' }}</p>
+    {% if institution.description %}<p>{{ institution.description }}</p>{% endif %}
+
+    {% if institution.website %}
+    <a href="{{ institution.website }}" target="_blank" rel="noopener">Site oficial</a>
+    {% else %}
+    <span>Site indisponível</span>
+    {% endif %}
+    {% if institution.facebook %}
+    <a href="{{ institution.facebook }}" target="_blank" rel="noopener">Facebook</a>
+    {% endif %}
+    {% if institution.instagram %}
+    <a href="{{ institution.instagram }}" target="_blank" rel="noopener">Instagram</a>
+    {% endif %}
+    {% if institution.last_verified %}
+    <p><small>Verificado em {{ institution.last_verified.strftime('%d/%m/%Y') }}</small></p>
+    {% endif %}
+</section>
+
+<section>
+    <h3>Cursos</h3>
+    <p>
+        <a href="{{ url_for('institutions.detail', institution_id=institution.id) }}">Todos</a>
+        {% for c in institution.campuses %}
+        · <a href="{{ url_for('institutions.detail', institution_id=institution.id, campus=c.id) }}">{{ c.name }}</a>
+        {% endfor %}
+    </p>
+
+    {% for o in offerings %}
+    <article class="card">
+        <h4>{{ o.course.name }}</h4>
+        <p>{{ o.campus.name }} · {{ o.campus.province.name }}
+           {% if o.campus.municipality %}, {{ o.campus.municipality }}{% endif %}</p>
+        {% if o.campus.landmark %}<p>Perto de: {{ o.campus.landmark }}</p>{% endif %}
+        {% if o.campus.phone %}<p>Contacto: {{ o.campus.phone }}</p>{% endif %}
+        {% if o.duration_months %}
+        <p>Duração: {{ o.duration_months // 12 ~ ' ano(s)' if o.duration_months % 12 == 0 else o.duration_months ~ ' meses' }}</p>
+        {% endif %}
+    </article>
+    {% else %}
+    <p>Nenhum curso registado.</p>
+    {% endfor %}
+</section>
+{% endblock %}

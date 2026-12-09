@@ -1,0 +1,33 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Onde estudar | EduCamp Angola{% endblock %}
+
+{% block content %}
+{% set groups = [
+    ('universidade', 'Universidades'),
+    ('instituto_superior', 'Institutos superiores'),
+    ('instituto_medio', 'Institutos médios'),
+    ('centro_formacao', 'Centros de formação'),
+] %}
+
+<section>
+    <h2>Onde estudar</h2>
+
+    {% for key, label in groups %}
+    {% set items = institutions | selectattr('institution_type', 'equalto', key) | list %}
+    {% if items %}
+    <h3>{{ label }}</h3>
+    {% for i in items %}
+    <article class="card">
+        <h4>
+            <a href="{{ url_for('institutions.detail', institution_id=i.id) }}">{{ i.name }}</a>
+        </h4>
+        <p>{{ 'Pública' if i.is_public else 'Privada' }} · {{ i.campuses|length }} campus</p>
+    </article>
+    {% endfor %}
+    {% endif %}
+    {% else %}
+    <p>Ainda não há instituições.</p>
+    {% endfor %}
+</section>
+{% endblock %}

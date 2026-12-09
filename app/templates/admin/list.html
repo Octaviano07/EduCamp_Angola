@@ -1,0 +1,28 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ title }} | Admin{% endblock %}
+
+{% block content %}
+<section>
+    <h2>{{ title }}</h2>
+    <p>
+        <a href="{{ new_url }}">+ Novo</a> ·
+        <a href="{{ url_for('admin.dashboard') }}">Painel</a>
+    </p>
+
+    {% for id, label, extra in rows %}
+    <article class="card">
+        <h3>{{ label }}</h3>
+        <p>{{ extra }}</p>
+        <a href="{{ url_for(edit_endpoint, item_id=id) }}">Editar</a>
+        <form action="{{ url_for(delete_endpoint, item_id=id) }}" method="post"
+              onsubmit="return confirm('Apagar este registo?')">
+            {{ delete_form.hidden_tag() }}
+            <button type="submit">Apagar</button>
+        </form>
+    </article>
+    {% else %}
+    <p>Nada cadastrado ainda.</p>
+    {% endfor %}
+</section>
+{% endblock %}

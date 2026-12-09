@@ -1,0 +1,262 @@
+/* ============ Variáveis ============ */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #6366f1;
+  --accent-dark: #4f46e5;
+  --accent-soft: #eef2ff;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* ============ Base ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-dark); text-decoration: underline; }
+
+h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; margin-bottom: 12px; }
+h3 { font-size: 1.15rem; margin-bottom: 6px; }
+h4 { font-size: 1.05rem; margin-bottom: 4px; }
+
+p { margin-bottom: 8px; }
+small { color: var(--muted); font-size: 0.85rem; }
+
+/* ============ Cabeçalho + menu fixos no topo ============ */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px 0;
+}
+
+header > a { color: var(--text); text-decoration: none; }
+header h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+nav::-webkit-scrollbar { display: none; }
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+nav a:hover { background: var(--accent-soft); color: var(--accent-dark); text-decoration: none; }
+
+/* ============ Conteúdo ============ */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+section { margin-bottom: 32px; }
+
+section > h2:first-child { font-size: 1.8rem; font-weight: 800; }
+
+/* ============ Rodapé ============ */
+footer {
+  text-align: center;
+  padding: 20px 16px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* ============ Formulários ============ */
+form p { margin-bottom: 14px; }
+
+label {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="password"],
+input[type="url"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea { min-height: 110px; resize: vertical; }
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  accent-color: var(--accent);
+  vertical-align: middle;
+}
+
+/* Erros de validação */
+form small { color: var(--danger); display: block; margin-top: 4px; }
+
+/* ============ Botões ============ */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+button:hover { background: var(--accent-dark); }
+button:active { transform: scale(0.98); }
+
+/* Botões de apagar e rejeitar (sem precisar de classes no HTML) */
+form[action*="apagar"] button,
+form[action*="rejected"] button {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+form[action*="apagar"] button:hover,
+form[action*="rejected"] button:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ============ Pesquisa ============ */
+.search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* ============ Cards ============ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+.card h3 a, .card h4 a { color: var(--text); }
+.card h3 a:hover, .card h4 a:hover { color: var(--accent); text-decoration: none; }
+
+.card p { color: var(--muted); font-size: 0.95rem; }
+.card p strong { color: var(--text); }
+
+/* Ações dentro dos cards (editar, apagar, aprovar) */
+.card > a, .card form { display: inline-block; margin: 8px 10px 0 0; }
+
+.card > a:not(:only-child) {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ============ Mensagens (flash) ============ */
+.flash {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  font-size: 0.95rem;
+}
+.flash.success { background: #f0fdf4; border-color: var(--success); color: #166534; }
+.flash.danger  { background: #fef2f2; border-color: var(--danger);  color: #991b1b; }
+.flash.warning { background: #fffbeb; border-color: var(--warning); color: #92400e; }
+.flash.info    { background: var(--accent-soft); border-color: var(--accent); color: #3730a3; }
+
+/* ============ Ecrãs maiores ============ */
+@media (min-width: 768px) {
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+  }
+  header h1 { margin: 0; padding: 14px 0; font-size: 1.4rem; }
+  nav { padding: 0; }
+
+  main { padding: 40px 24px 60px; }
+
+  .search-box {
+    flex-direction: row;
+    align-items: center;
+  }
+  .search-box input[type="search"] { flex: 2; }
+  .search-box select { flex: 1; }
+
+  form:not(.search-box) { max-width: 520px; }
+}

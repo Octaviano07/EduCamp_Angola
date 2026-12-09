@@ -1,0 +1,42 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Sugestões | Admin{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Sugestões</h2>
+    <p>
+        <a href="{{ url_for('admin.suggestions_list', status='pending') }}">Pendentes</a> ·
+        <a href="{{ url_for('admin.suggestions_list', status='approved') }}">Aprovadas</a> ·
+        <a href="{{ url_for('admin.suggestions_list', status='rejected') }}">Rejeitadas</a> ·
+        <a href="{{ url_for('admin.dashboard') }}">Painel</a>
+    </p>
+
+    {% for s in suggestions %}
+    <article class="card">
+        <h3>{{ s.institution_name }}</h3>
+        <p>{{ s.province.name }} · {{ s.created_at.strftime('%d/%m/%Y') }}</p>
+        {% if s.contact %}<p>Contacto: {{ s.contact }}</p>{% endif %}
+        {% if s.comment %}<p>{{ s.comment }}</p>{% endif %}
+
+        {% if s.status == 'pending' %}
+        <a href="{{ url_for('admin.institution_new', name=s.institution_name) }}">
+            Criar instituição
+        </a>
+        <form method="post"
+              action="{{ url_for('admin.suggestion_review', suggestion_id=s.id, action='approved') }}">
+            {{ action_form.hidden_tag() }}
+            <button type="submit">Marcar como aprovada</button>
+        </form>
+        <form method="post"
+              action="{{ url_for('admin.suggestion_review', suggestion_id=s.id, action='rejected') }}">
+            {{ action_form.hidden_tag() }}
+            <button type="submit">Rejeitar</button>
+        </form>
+        {% endif %}
+    </article>
+    {% else %}
+    <p>Nenhuma sugestão aqui.</p>
+    {% endfor %}
+</section>
+{% endblock %}

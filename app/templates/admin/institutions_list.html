@@ -1,0 +1,27 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Instituições | Admin{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Instituições</h2>
+    <p><a href="{{ url_for('admin.institution_new') }}">+ Nova instituição</a></p>
+
+    {% for i in institutions %}
+    <article class="card">
+        <h3>{{ i.name }}</h3>
+        <p>{{ i.institution_type }} · {{ i.campuses|length }} campus</p>
+        <a href="{{ url_for('admin.institution_edit', institution_id=i.id) }}">Editar</a>
+
+        <form action="{{ url_for('admin.institution_delete', institution_id=i.id) }}"
+              method="post"
+              onsubmit="return confirm('Apagar {{ i.name }} e todos os seus campus e cursos?')">
+            {{ delete_form.hidden_tag() }}
+            <button type="submit">Apagar</button>
+        </form>
+    </article>
+    {% else %}
+    <p>Ainda não há instituições.</p>
+    {% endfor %}
+</section>
+{% endblock %}

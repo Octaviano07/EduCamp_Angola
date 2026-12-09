@@ -1,0 +1,15 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Entrar | EduCamp{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Painel de administração</h2>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        <p>{{ form.username.label }} {{ form.username() }}</p>
+        <p>{{ form.password.label }} {{ form.password() }}</p>
+        <button type="submit">Entrar</button>
+    </form>
+</section>
+{% endblock %}

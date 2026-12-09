@@ -1,0 +1,17 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Cursos | EduCamp Angola{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Cursos</h2>
+    {% for c in courses %}
+    <article class="card">
+        <h3><a href="{{ url_for('courses.detail', course_id=c.id) }}">{{ c.name }}</a></h3>
+        <p>{{ c.level }}{% if c.area %} · {{ c.area }}{% endif %}</p>
+    </article>
+    {% else %}
+    <p>Ainda não há cursos.</p>
+    {% endfor %}
+</section>
+{% endblock %}
